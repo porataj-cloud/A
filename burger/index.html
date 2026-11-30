@@ -1,0 +1,152 @@
+<title>Stack Shack Burger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a loud, happy burger joint landing page
+   IDEA the burger is built in front of you, one layer per scroll step, like the order rail in a diner
+   PICTURE one large SVG burger, exploded at load with every layer labelled, stacking tight as you scroll
+   COLOUR mustard ground, ketchup red, bun brown ink, lettuce green accents
+   TYPE Bowlby One display + Archivo text
+   LAYOUT laptop: steps left, sticky burger stage right. phone: sticky burger band on top, steps scroll under */
+:root{color-scheme:light dark;--bg:light-dark(#ffc83d,#1f0f07);--ink:light-dark(#2a1206,#ffe2a0);--red:light-dark(#d8261a,#ff5a3d);--panel:light-dark(#fff3cf,#2e170b);--soft:light-dark(#7a4a1c,#d9b27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:18px}
+.logo{font:24px Bowlby One,Impact,sans-serif;letter-spacing:-.02em}
+.logo b{color:var(--red);font-weight:400}
+nav a{color:var(--ink);font-weight:800;text-decoration:none;margin-left:18px}
+nav .cta{background:var(--red);color:#fff;padding:10px 18px;border-radius:999px}
+h1,h2{font-family:Bowlby One,Impact,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.02em;margin:0 0 .4em}
+h1{font-size:clamp(44px,7vw,92px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4vw}
+.steps{padding-bottom:30svh}
+.step{min-height:78svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;opacity:.35;transition:opacity .3s}
+.step.on{opacity:1}
+.step:first-child{min-height:86svh;justify-content:flex-start;padding-top:6svh}
+.step p{max-width:34em;margin:0 0 12px}
+.num{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;margin-bottom:14px;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;color:var(--soft)}
+.stage{position:sticky;top:0;height:100svh}
+.plate{position:absolute;left:50%;bottom:7%;width:min(86%,520px);height:34px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(60,25,5,.28),transparent);border-radius:50%}
+.layer{position:absolute;left:50%;top:0;will-change:transform}
+.layer svg{display:block;width:100%;height:auto;overflow:visible}
+.tag{position:absolute;left:100%;top:50%;transform:translate(14px,-50%);white-space:nowrap;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
+.tag::before{content:"";width:26px;height:2px;background:var(--ink)}
+.layer.on .tag{color:var(--red)}
+.layer.on .tag::before{background:var(--red)}
+.menu{background:var(--red);color:#fff;padding-block:clamp(40px,6vw,88px)}
+.menu h2{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:20px}
+.card{background:#fff3cf;color:#2a1206;border-radius:22px;padding:22px}
+.card h3{font:24px Bowlby One,Impact,sans-serif;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px}
+.card h3 span{color:#d8261a;white-space:nowrap}
+.card p{margin:0;font-size:16px}
+.order{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(40px,6vw,88px)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;padding:16px 28px;border-radius:999px;text-decoration:none;font-size:18px}
+.hours{background:var(--panel);border-radius:22px;padding:22px}
+.hours div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.hours div:last-child{border:0}
+footer{padding-block:24px;font-size:15px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:820px){
+.story{grid-template-columns:minmax(0,1fr);gap:0}
+.stage{order:-1;height:48svh;top:0;z-index:2;background:var(--bg)}
+.step{min-height:62svh}
+.step:first-child{min-height:50svh;padding-top:2svh}
+.tag{font-size:13px;transform:translate(8px,-50%)}
+.tag::before{width:12px}
+.order{grid-template-columns:minmax(0,1fr)}
+nav a:not(.cta){display:none}
+}
+</style>
+
+<nav class="pad"><div class="logo">Stack<b>Shack</b></div><div><a href="#menu">Menu</a><a href="#visit">Visit</a><a class="cta" href="#visit">Order now</a></div></nav>
+
+<section class="story pad">
+  <div class="steps" id="steps">
+    <div class="step on">
+      <h1>Built one layer at a time.</h1>
+      <p>Seven layers, stacked in the order they hit the grill. Scroll down and watch the Shack Classic come together.</p>
+      <div class="facts"><span>Smashed to order</span><span>Buns baked daily</span><span>From 11:00</span></div>
+    </div>
+    <div class="step"><span class="num">1 · Bottom bun</span><h2>A bun that holds on.</h2><p>Brioche, toasted cut-side down on the flat-top so the juices soak in without going soggy.</p></div>
+    <div class="step"><span class="num">2 · Lettuce</span><h2>Crunch goes under.</h2><p>Iceberg sits under the meat, where it acts as a shield between the hot patty and the bun.</p></div>
+    <div class="step"><span class="num">3 · Tomato</span><h2>Thick, ripe, salted.</h2><p>Two thick slices with a pinch of salt and cracked pepper, never straight from the fridge.</p></div>
+    <div class="step"><span class="num">4 · Patty</span><h2>Smashed hard, seared fast.</h2><p>150 g chuck and brisket, pressed thin on a very hot griddle for a deep brown crust.</p></div>
+    <div class="step"><span class="num">5 · Cheese</span><h2>Melted under a lid.</h2><p>American-style cheddar, steamed for 20 seconds until it drapes over the edges.</p></div>
+    <div class="step"><span class="num">6 · Onion</span><h2>Sharp, sweet rings.</h2><p>Red onion, sliced paper thin. Ask and we will grill them instead.</p></div>
+    <div class="step"><span class="num">7 · Top bun</span><h2>Lid on. Done.</h2><p>Sesame brioche with a swipe of house sauce on the inside. That is the Shack Classic.</p></div>
+  </div>
+  <div class="stage" id="stage"><div class="plate"></div></div>
+</section>
+
+<section class="menu pad" id="menu">
+  <h2>The menu</h2>
+  <div class="grid" id="menuGrid"></div>
+  <p style="margin:18px 0 0;font-size:14px;opacity:.85">Sample menu and prices.</p>
+</section>
+
+<section class="order pad" id="visit">
+  <div>
+    <h2>Come hungry.</h2>
+    <p>12 Grill Street, Downtown. Walk-ins welcome, or call ahead on 555-0142 and we will have it on the pass.</p>
+    <a class="btn" href="tel:5550142">Call 555-0142</a>
+  </div>
+  <div class="hours" id="hours"></div>
+</section>
+<footer class="pad"><span>© Stack Shack</span><span>12 Grill Street · 555-0142</span></footer>
+
+<script>
+{
+const seeds=(()=>{let s=7,o='';for(let i=0;i<34;i++){s=s*16807%2147483647;const x=40+(s%320);s=s*16807%2147483647;const y=26+(s%70);const t=110-y;if(Math.abs(x-200)>t*1.9+40&&y>60)continue;s=s*16807%2147483647;o+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="2.6" fill="#fff4d6" transform="rotate(${(s%60)-30} ${x} ${y})"/>`}return o})();
+const wave=(y,a)=>{let d=`M0 ${y}`;for(let x=0;x<400;x+=40)d+=` Q${x+20} ${y-a} ${x+40} ${y}`;return d};
+const L=[
+ {n:'Top bun',h:120,svg:`<defs><linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e79a3c"/><stop offset="1" stop-color="#b9661f"/></linearGradient></defs><path d="M8 112C8 40 90 6 200 6S392 40 392 112Q392 120 382 120H18Q8 120 8 112Z" fill="url(#tb)"/><path d="M60 50C90 26 140 18 180 18" stroke="#ffd08a" stroke-width="9" stroke-linecap="round" fill="none" opacity=".7"/>${seeds}`},
+ {n:'Onion',h:18,svg:[60,150,245,330].map(x=>`<ellipse cx="${x}" cy="9" rx="44" ry="6" fill="none" stroke="#b7499a" stroke-width="6"/><ellipse cx="${x}" cy="9" rx="44" ry="6" fill="none" stroke="#f3d4ea" stroke-width="2"/>`).join('')},
+ {n:'Cheese',h:42,svg:`<path d="M10 4H390L398 16H332L312 36Q306 42 300 36L284 16H170L148 40Q141 46 134 40L114 16H2Z" fill="#ffbf1a" stroke="#e59b00" stroke-width="2"/>`},
+ {n:'Patty',h:54,svg:`<rect x="4" y="4" width="392" height="46" rx="23" fill="#5a2a10"/><rect x="4" y="4" width="392" height="16" rx="8" fill="#7a3d18"/>${[70,130,190,250,310].map(x=>`<path d="M${x} 16l26 26" stroke="#3a1906" stroke-width="5" stroke-linecap="round"/>`).join('')}`},
+ {n:'Tomato',h:24,svg:[20,204].map(x=>`<rect x="${x}" y="2" width="176" height="20" rx="10" fill="#e3361f"/><rect x="${x+14}" y="6" width="148" height="10" rx="5" fill="#ff7357"/>${[40,80,120].map(d=>`<ellipse cx="${x+d}" cy="11" rx="5" ry="3" fill="#ffd2a8"/>`).join('')}`).join('')},
+ {n:'Lettuce',h:30,svg:`<path d="${wave(10,14)} L400 26 L0 26Z" fill="#6cc04a"/><path d="${wave(10,14)}" fill="none" stroke="#3f8f2a" stroke-width="3"/><path d="${wave(24,10)}" fill="none" stroke="#8fd96b" stroke-width="6"/>`},
+ {n:'Bottom bun',h:62,svg:`<path d="M12 6H388Q396 6 396 16L388 46Q384 60 366 60H34Q16 60 12 46L4 16Q4 6 12 6Z" fill="#c97a2b"/><path d="M12 6H388Q396 6 396 14H4Q4 6 12 6Z" fill="#f2c27c"/>`}
+];
+const stage=document.getElementById('stage'),steps=[...document.querySelectorAll('.step')];
+const els=L.map(l=>{const d=document.createElement('div');d.className='layer';d.innerHTML=`<svg viewBox="0 0 400 ${l.h}">${l.svg}</svg><span class="tag">${l.n}</span>`;stage.appendChild(d);return d});
+const OV=8;let p=0,cur=0;
+function layout(){
+ const W=stage.clientWidth,H=stage.clientHeight,narrow=W<500;
+ const lw=Math.min(W*(narrow?.56:.62),420),k=lw/400;
+ const stacked=L.reduce((a,l)=>a+l.h*k-OV*k,OV*k);
+ const maxGap=Math.max(0,(H*.86-stacked)/(L.length-1));
+ const gap=maxGap*(1-p);
+ const total=stacked+gap*(L.length-1);
+ let y=H*.93-total-H*.04;
+ els.forEach((e,i)=>{
+  e.style.width=lw+'px';
+  e.style.transform=`translate(-${narrow?58:54}%,${y}px)`;
+  y+=L[i].h*k-OV*k+gap;
+  const fromBottom=L.length-1-i;
+  e.classList.toggle('on',cur>0&&fromBottom===cur-1);
+  e.querySelector('.tag').style.opacity=Math.max(0,1-p*1.6).toFixed(2);
+ });
+}
+function onScroll(){
+ const box=document.getElementById('steps').getBoundingClientRect();
+ const span=box.height-innerHeight*.9;
+ p=Math.min(1,Math.max(0,(-box.top+innerHeight*.1)/span));
+ const mid=innerHeight*.55;cur=0;
+ steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<mid)cur=i});
+ steps.forEach((s,i)=>s.classList.toggle('on',i===cur));
+ layout();
+}
+addEventListener('scroll',onScroll,{passive:true});
+const ro=new ResizeObserver(onScroll);ro.observe(stage);
+onScroll();
+const menu=[['Shack Classic','$9.50','Single smash patty, cheddar, lettuce, tomato, red onion, house sauce.'],['Double Stack','$12.90','Two patties, two slices of cheese, pickles, grilled onion.'],['Smoky Melt','$11.50','Bacon, smoked gouda, crispy onions, chipotle mayo.'],['Garden Stack','$10.50','Crispy chickpea patty, avocado, lettuce, tomato, lemon mayo.']];
+document.getElementById('menuGrid').innerHTML=menu.map(m=>`<div class="card"><h3>${m[0]}<span>${m[1]}</span></h3><p>${m[2]}</p></div>`).join('');
+const hrs=[['Mon – Thu','11:00 – 22:00'],['Fri – Sat','11:00 – 01:00'],['Sunday','12:00 – 21:00']];
+document.getElementById('hours').innerHTML='<h3 style="margin:0 0 8px;font:22px Bowlby One,Impact,sans-serif">Hours</h3>'+hrs.map(h=>`<div><span>${h[0]}</span><b style="white-space:nowrap">${h[1]}</b></div>`).join('');
+}
+</script>
