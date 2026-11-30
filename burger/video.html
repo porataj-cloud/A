@@ -1,0 +1,74 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Stack Shack Reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:360px;height:640px;overflow:hidden;background:#ffc83d;color:#2a1206;font-family:Archivo,sans-serif}
+#frame{position:relative;width:360px;height:640px;overflow:hidden;background:#ffc83d}
+.brand{position:absolute;top:26px;left:0;right:0;text-align:center;font:20px 'Bowlby One',Impact,sans-serif;letter-spacing:-.02em}
+.brand b{color:#d8261a;font-weight:400}
+#cap{position:absolute;top:84px;left:24px;right:24px;text-align:center}
+.pill{display:inline-block;background:#d8261a;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.head{font:34px/1.02 'Bowlby One',Impact,sans-serif;letter-spacing:-.02em}
+.sub{margin-top:10px;font-weight:600;font-size:15px;color:#7a4a1c}
+.price{font:44px 'Bowlby One',Impact,sans-serif;color:#d8261a;margin-top:6px}
+.plate{position:absolute;left:50%;top:491px;width:330px;height:30px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(60,25,5,.3),transparent);border-radius:50%}
+#stack{position:absolute;left:0;top:0;width:360px;height:640px;transform-origin:180px 500px}
+.layer{position:absolute;left:30px;top:0;width:300px}
+.layer svg{display:block;width:100%;height:auto;overflow:visible}
+.burst{position:absolute;left:0;top:0;width:360px;height:640px;pointer-events:none}
+</style>
+<div id="frame">
+  <svg class="burst" id="burst" viewBox="0 0 360 640"></svg>
+  <div class="brand">Stack<b>Shack</b></div>
+  <div id="cap"></div>
+  <div class="plate"></div>
+  <div id="stack"></div>
+</div>
+<script>
+const seeds=(()=>{let s=7,o='';for(let i=0;i<34;i++){s=s*16807%2147483647;const x=40+(s%320);s=s*16807%2147483647;const y=26+(s%70);const t=110-y;if(Math.abs(x-200)>t*1.9+40&&y>60)continue;s=s*16807%2147483647;o+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="2.6" fill="#fff4d6" transform="rotate(${(s%60)-30} ${x} ${y})"/>`}return o})();
+const wave=(y,a)=>{let d=`M0 ${y}`;for(let x=0;x<400;x+=40)d+=` Q${x+20} ${y-a} ${x+40} ${y}`;return d};
+// bottom to top, the order they are built
+const L=[
+ {n:'Bottom bun',line:'Toasted brioche.',h:62,svg:`<path d="M12 6H388Q396 6 396 16L388 46Q384 60 366 60H34Q16 60 12 46L4 16Q4 6 12 6Z" fill="#c97a2b"/><path d="M12 6H388Q396 6 396 14H4Q4 6 12 6Z" fill="#f2c27c"/>`},
+ {n:'Lettuce',line:'Crunch goes under.',h:30,svg:`<path d="${wave(10,14)} L400 26 L0 26Z" fill="#6cc04a"/><path d="${wave(10,14)}" fill="none" stroke="#3f8f2a" stroke-width="3"/><path d="${wave(24,10)}" fill="none" stroke="#8fd96b" stroke-width="6"/>`},
+ {n:'Tomato',line:'Thick, ripe, salted.',h:24,svg:[20,204].map(x=>`<rect x="${x}" y="2" width="176" height="20" rx="10" fill="#e3361f"/><rect x="${x+14}" y="6" width="148" height="10" rx="5" fill="#ff7357"/>${[40,80,120].map(d=>`<ellipse cx="${x+d}" cy="11" rx="5" ry="3" fill="#ffd2a8"/>`).join('')}`).join('')},
+ {n:'Patty',line:'Smashed hard, seared fast.',h:54,svg:`<rect x="4" y="4" width="392" height="46" rx="23" fill="#5a2a10"/><rect x="4" y="4" width="392" height="16" rx="8" fill="#7a3d18"/>${[70,130,190,250,310].map(x=>`<path d="M${x} 16l26 26" stroke="#3a1906" stroke-width="5" stroke-linecap="round"/>`).join('')}`},
+ {n:'Cheese',line:'Melted under a lid.',h:42,svg:`<path d="M10 4H390L398 16H332L312 36Q306 42 300 36L284 16H170L148 40Q141 46 134 40L114 16H2Z" fill="#ffbf1a" stroke="#e59b00" stroke-width="2"/>`},
+ {n:'Onion',line:'Sharp, sweet rings.',h:18,svg:[60,150,245,330].map(x=>`<ellipse cx="${x}" cy="9" rx="44" ry="6" fill="none" stroke="#b7499a" stroke-width="6"/><ellipse cx="${x}" cy="9" rx="44" ry="6" fill="none" stroke="#f3d4ea" stroke-width="2"/>`).join('')},
+ {n:'Top bun',line:'Lid on. Done.',h:120,svg:`<defs><linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e79a3c"/><stop offset="1" stop-color="#b9661f"/></linearGradient></defs><path d="M8 112C8 40 90 6 200 6S392 40 392 112Q392 120 382 120H18Q8 120 8 112Z" fill="url(#tb)"/><path d="M60 50C90 26 140 18 180 18" stroke="#ffd08a" stroke-width="9" stroke-linecap="round" fill="none" opacity=".7"/>${seeds}`}
+];
+const K=.75,OV=8,BASE=505,START=1.6,STEP=1.05,DROP=.6,END=START+STEP*L.length+.5,TOTAL=END+3.2;
+const stack=document.getElementById('stack'),cap=document.getElementById('cap'),burst=document.getElementById('burst');
+let yy=BASE;
+const els=L.map(l=>{yy-=l.h*K;l.y=yy;yy+=OV*K;const d=document.createElement('div');d.className='layer';d.innerHTML=`<svg viewBox="0 0 400 ${l.h}">${l.svg}</svg>`;stack.appendChild(d);return d});
+const clamp=x=>Math.max(0,Math.min(1,x));
+const bounce=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375};
+const easeOut=x=>1-(1-x)**3;
+let lastCap='';
+function setCap(html,a){if(html!==lastCap){cap.innerHTML=html;lastCap=html}const e=easeOut(clamp(a));cap.style.opacity=e;cap.style.transform=`translateY(${(1-e)*18}px)`}
+window.render=t=>{
+  let squash=0;
+  els.forEach((e,i)=>{
+    const s=START+i*STEP,u=clamp((t-s)/DROP);
+    if(t<s){e.style.opacity=0;return}
+    e.style.opacity=1;
+    const y=L[i].y-(1-bounce(u))*640,rot=(1-easeOut(u))*(i%2?10:-10);
+    e.style.transform=`translateY(${y}px) rotate(${rot}deg)`;
+    const land=t-(s+DROP*.36);if(land>0)squash+=Math.exp(-land*9)*.05;
+  });
+  // final pop and rise
+  const f=clamp((t-END)/.6),pop=easeOut(f);
+  stack.style.transform=`translateY(0px) scale(${1+pop*.06},${(1+pop*.06)*(1-squash)})`;
+  // caption
+  if(t<START){setCap(`<div class="head">Built one layer at a time.</div><div class="sub">Watch the Shack Classic come together</div>`,t/.5)}
+  else if(t<END){const i=Math.min(L.length-1,Math.floor((t-START)/STEP));setCap(`<div class="pill">${i+1} · ${L[i].n}</div><div class="head">${L[i].line}</div>`,(t-START-i*STEP)/.3)}
+  else{setCap(`<div class="head">The Shack Classic</div><div class="price">$9.50</div><div class="sub">12 Grill Street · Order now</div>`,(t-END)/.4)}
+  // sunburst behind the finished burger
+  const b=clamp((t-END)/.8);
+  burst.innerHTML=b>0?Array.from({length:18},(_,k)=>{const a=(k/18)*Math.PI*2+t*.25,a2=a+Math.PI/18;const R=520,cx=180,cy=390;return `<path d="M${cx} ${cy}L${cx+Math.cos(a)*R} ${cy+Math.sin(a)*R}L${cx+Math.cos(a2)*R} ${cy+Math.sin(a2)*R}Z" fill="#ffd96e" opacity="${b*.8}"/>`}).join(''):'';
+};
+window.TOTAL=TOTAL;
+render(0);
+</script>
