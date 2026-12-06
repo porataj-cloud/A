@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F7FB">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PayApprove | אישור חשבוניות · הדגמה</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --ink: #17243B;
+      --muted: #4E5B73;
+      --line: #DFE5EF;
+      --line-strong: #C9D2E1;
+
+      --blue: #2448B1;
+      --blue-dark: #1B388C;
+      --blue-50: #EAF0FC;
+
+      --purple: #7357D8;
+      --purple-dark: #5B40C2;
+      --purple-50: #F2EFFD;
+      --purple-100: #E4DDFA;
+
+      --green: #087653;
+      --green-dark: #065C41;
+      --green-50: #E7F5EF;
+
+      --red: #B92329;
+      --red-dark: #941B20;
+      --red-50: #FCEDED;
+
+      --amber-ink: #8A5300;
+      --amber: #D98A0B;
+      --amber-50: #FFF5DE;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(23, 36, 59, .05), 0 8px 24px rgba(23, 36, 59, .06);
+      --focus: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--blue);
+      --font: "Heebo", "Segoe UI", "Arial Hebrew", Arial, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 12px;
+      top: -60px;
+      background: var(--blue);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      z-index: 10;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus { top: 12px; }
+
+    :focus { outline: none; }
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+      border-radius: var(--radius-sm);
+    }
+
+    /* ---------- App bar ---------- */
+    .app-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .app-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-mark .icon { width: 22px; height: 22px; stroke-width: 2.5; }
+
+    .brand-text { display: grid; line-height: 1.2; }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -.3px;
+      color: var(--ink);
+    }
+
+    .brand-tag { font-size: 14px; color: var(--muted); }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-block: 4px;
+      padding-inline: 14px 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg);
+    }
+
+    .identity-text { display: grid; line-height: 1.25; }
+    .identity-name { font-weight: 700; font-size: 16px; }
+    .identity-role { font-size: 14px; color: var(--muted); }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .avatar[data-person="approver"] { background: var(--purple); color: #fff; }
+    .avatar[data-person="submitter"] { background: var(--blue-50); color: var(--blue); border: 1px solid #C8D5F5; }
+
+    /* ---------- Demo ribbon ---------- */
+    .demo-ribbon {
+      background: var(--amber-50);
+      border-bottom: 1px solid #F1D9A4;
+      color: var(--amber-ink);
+      font-size: 15px;
+    }
+    .demo-ribbon .wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding-block: 8px;
+    }
+    .demo-ribbon .icon { width: 18px; height: 18px; margin-top: 2px; }
+
+    /* ---------- Page head ---------- */
+    main { padding-block: 24px 32px; }
+
+    .page-head { margin-bottom: 20px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .eyebrow .icon { width: 18px; height: 18px; }
+
+    h1 {
+      font-size: clamp(26px, 6.4vw, 36px);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      margin-bottom: 8px;
+    }
+
+    .lead { color: var(--muted); font-size: 17px; max-width: 76ch; }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--blue-50);
+      border: 1px solid #C8D5F5;
+      color: var(--blue-dark);
+      font-weight: 500;
+      margin-bottom: 20px;
+      animation: rise .2s ease-out;
+    }
+    .notice .icon { margin-top: 3px; }
+
+    /* ---------- Layout ---------- */
+    .layout {
+      display: grid;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .side { display: grid; gap: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card-pad { padding: 20px; }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card-sub { color: var(--muted); margin-top: 6px; }
+
+    .icon-tile {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    .icon-tile.blue { background: var(--blue-50); color: var(--blue); }
+    .icon-tile.purple { background: var(--purple-50); color: var(--purple-dark); }
+
+    /* ---------- Status chip ---------- */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px 5px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .status .icon { width: 17px; height: 17px; stroke-width: 2.4; }
+    .status[data-status="pending"]  { background: var(--amber-50); color: var(--amber-ink); border-color: #F1D9A4; }
+    .status[data-status="question"] { background: var(--purple-50); color: var(--purple-dark); border-color: var(--purple-100); }
+    .status[data-status="approved"] { background: var(--green-50); color: var(--green); border-color: #BFE3D3; }
+    .status[data-status="rejected"] { background: var(--red-50); color: var(--red); border-color: #F1C4C6; }
+
+    /* ---------- Invoice card ---------- */
+    .invoice { overflow: hidden; }
+
+    .invoice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .invoice-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .invoice-id-text { display: grid; line-height: 1.3; }
+    .invoice-id-text strong { font-size: 16px; }
+    .invoice-id-text span { font-size: 15px; color: var(--muted); }
+
+    .invoice-hero {
+      padding: 22px 20px 24px;
+      background:
+        radial-gradient(120% 90% at 100% 0%, #EEF2FD 0%, rgba(238, 242, 253, 0) 60%),
+        var(--surface);
+    }
+
+    .field-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .supplier {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 2px 0 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .amount-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      padding: 14px 16px;
+    }
+
+    .amount {
+      display: block;
+      font-size: clamp(36px, 10vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -.5px;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+
+    .currency-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .code-chip {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      padding: 1px 8px;
+      border-radius: 6px;
+      background: var(--blue-50);
+      color: var(--blue-dark);
+      unicode-bidi: isolate;
+      direction: ltr;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .fact {
+      display: grid;
+      gap: 2px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      min-width: 0;
+    }
+    .fact:nth-child(odd) { border-inline-end: 1px solid var(--line); }
+    .fact dt { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--muted); }
+    .fact dt .icon { color: var(--blue); width: 18px; height: 18px; }
+    .fact dd { margin: 0; margin-inline-start: 26px; font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
+
+    .note {
+      margin: 16px 20px 20px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border-inline-start: 4px solid var(--blue);
+    }
+    .note .field-label { display: block; margin-bottom: 2px; }
+
+    /* Edit (submitter) */
+    .edit {
+      margin: 0 20px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+    .edit summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue);
+      list-style: none;
+      border-radius: var(--radius-md);
+    }
+    .edit summary::-webkit-details-marker { display: none; }
+    .edit summary .chev { margin-inline-start: auto; transition: transform .15s; }
+    .edit[open] summary .chev { transform: rotate(180deg); }
+    .edit-fields { display: grid; gap: 14px; padding: 4px 14px 16px; }
+
+    /* ---------- Form controls ---------- */
+    label {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      font-size: 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(36, 72, 177, .28);
+    }
+    textarea { min-height: 104px; resize: vertical; line-height: 1.5; }
+    ::placeholder { color: #6B7790; opacity: 1; }
+
+    .help { font-size: 16px; color: var(--muted); margin-top: 6px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color .15s, border-color .15s, transform .1s, box-shadow .15s;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { cursor: not-allowed; opacity: .45; }
+
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-dark); }
+
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover:not(:disabled) { background: var(--purple-dark); }
+
+    .btn-ghost { background: var(--surface); color: var(--blue); border-color: var(--line-strong); }
+    .btn-ghost:hover:not(:disabled) { background: var(--blue-50); border-color: #B7C7F0; }
+
+    .btn-approve, .btn-reject {
+      min-height: 64px;
+      font-size: 19px;
+      border-radius: var(--radius-md);
+      color: #fff;
+    }
+    .btn-approve .icon, .btn-reject .icon { width: 24px; height: 24px; stroke-width: 2.6; }
+    .btn-approve { background: var(--green); box-shadow: 0 4px 14px rgba(8, 118, 83, .22); }
+    .btn-approve:hover:not(:disabled) { background: var(--green-dark); }
+    .btn-reject { background: var(--red); box-shadow: 0 4px 14px rgba(185, 35, 41, .2); }
+    .btn-reject:hover:not(:disabled) { background: var(--red-dark); }
+    .btn-reject[aria-expanded="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--red); }
+
+    .btn-full { width: 100%; }
+
+    /* ---------- Decision ---------- */
+    .decision-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .reject-form {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--red-50);
+      border: 1px solid #F1C4C6;
+      animation: rise .18s ease-out;
+    }
+    .reject-form .form-actions { margin-top: 12px; }
+
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .form-actions .btn { flex: 1 1 140px; }
+
+    .waiting {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid #F1D9A4;
+      background: var(--amber-50);
+      color: var(--amber-ink);
+      font-weight: 500;
+    }
+    .waiting[data-status="question"] { border-color: var(--purple-100); background: var(--purple-50); color: var(--purple-dark); }
+    .waiting .icon { width: 22px; height: 22px; margin-top: 2px; }
+
+    .result {
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 2px solid;
+      animation: rise .22s ease-out;
+    }
+    .result[data-status="approved"] { background: var(--green-50); border-color: var(--green); }
+    .result[data-status="rejected"] { background: var(--red-50); border-color: var(--red); }
+
+    .result-head { display: flex; align-items: center; gap: 12px; }
+    .result-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .result-icon .icon { width: 28px; height: 28px; stroke-width: 2.8; }
+    .result[data-status="approved"] .result-icon { background: var(--green); }
+    .result[data-status="rejected"] .result-icon { background: var(--red); }
+
+    .result-title { font-size: 22px; font-weight: 800; line-height: 1.3; }
+    .result[data-status="approved"] .result-title { color: var(--green); }
+    .result[data-status="rejected"] .result-title { color: var(--red); }
+
+    .result-meta {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 12px;
+      margin: 16px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(23, 36, 59, .12);
+    }
+    .result-meta dt { color: var(--muted); }
+    .result-meta dd { margin: 0; font-weight: 700; }
+
+    .result-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+    .result-note p { white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 500; }
+    .result-note .field-label { display: block; font-size: 15px; }
+
+    .fine-print {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .fine-print .icon { width: 18px; height: 18px; margin-top: 2px; }
+
+    /* ---------- Thread ---------- */
+    .thread { border-top: 4px solid var(--purple); }
+
+    .thread-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+
+    .count-chip {
+      flex-shrink: 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--purple-50);
+      color: var(--purple-dark);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .messages {
+      display: grid;
+      gap: 14px;
+      margin: 16px 0;
+      padding: 14px;
+      max-height: 380px;
+      overflow-y: auto;
+      border-radius: var(--radius-md);
+      background: #F8F7FE;
+      border: 1px solid var(--purple-100);
+    }
+
+    .empty {
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+      padding: 18px 8px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty .icon { width: 28px; height: 28px; color: var(--purple); }
+
+    .msg {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 92%;
+      animation: rise .2s ease-out;
+    }
+    .msg.mine { justify-self: start; }
+    .msg.other { justify-self: end; flex-direction: row-reverse; }
+    .msg .avatar { width: 32px; height: 32px; font-size: 14px; }
+
+    .msg-body { min-width: 0; }
+
+    .msg-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 8px;
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .msg.other .msg-meta { justify-content: flex-end; }
+    .msg-meta strong { color: var(--ink); }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 16px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .msg[data-person="approver"] .bubble { background: var(--purple); color: #fff; }
+    .msg[data-person="submitter"] .bubble { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
+    .msg.mine .bubble { border-end-start-radius: 4px; }
+    .msg.other .bubble { border-end-end-radius: 4px; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .dot.approver { background: var(--purple); }
+    .dot.submitter { background: var(--surface); border: 2px solid var(--line-strong); }
+
+    .thread form .form-actions { margin-top: 10px; }
+
+    /* ---------- Demo tools ---------- */
+    .demo-tools {
+      margin-top: 24px;
+      padding: 18px 20px 20px;
+      border: 2px dashed #E3C27F;
+      border-radius: var(--radius-lg);
+      background: #FFFCF5;
+    }
+
+    .demo-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .demo-head h2 { font-size: 18px; font-weight: 700; }
+
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--amber-50);
+      border: 1px solid #F1D9A4;
+      color: var(--amber-ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .demo-tag .icon { width: 16px; height: 16px; }
+
+    .demo-tools > p { color: var(--muted); margin-top: 6px; }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px 16px;
+      margin-top: 14px;
+    }
+
+    .segmented-wrap { flex: 1 1 280px; }
+    .segmented-label { font-size: 16px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: #EEF1F6;
+      border: 1px solid var(--line);
+    }
+    .segmented button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .segmented button .icon { width: 18px; height: 18px; }
+    .segmented button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--blue);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(23, 36, 59, .14);
+    }
+
+    .demo-row .btn-ghost { flex: 0 0 auto; }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Larger screens ---------- */
+    @media (min-width: 600px) {
+      .wrap { padding-inline: 24px; }
+      .card-pad { padding: 24px; }
+      .invoice-top, .invoice-hero { padding-inline: 24px; }
+      .fact { padding-inline: 24px; }
+      .note, .edit { margin-inline: 24px; }
+    }
+
+    @media (min-width: 960px) {
+      main { padding-block: 36px 40px; }
+      .page-head { margin-bottom: 24px; }
+      .layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
+      }
+      .side { gap: 24px; }
+      .invoice { position: sticky; top: 24px; }
+    }
+
+    @media (max-width: 420px) {
+      .identity-role { display: none; }
+      .brand-tag { display: none; }
+      .fact { padding-inline: 14px; }
+      .fact dd { margin-inline-start: 0; }
+      .facts { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Uniform stroke icon set (24px grid, 2px stroke) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.5 1.5 0 0 1 0 2.1l-7 7a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8.5" cy="8.5" r="1.4"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5.5"/><path d="M14.6 9.6a5.5 5.5 0 1 1-5 5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.6A8 8 0 1 1 20.5 12z"/><path d="M8.5 11h7M8.5 14h4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.5 12L20 4l-4 16.5-4.5-6.5z"/><path d="M11.5 14L20 4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v6L4.8 18.3A1.5 1.5 0 0 0 6.1 20.5h11.8a1.5 1.5 0 0 0 1.3-2.2L14 9.5v-6"/><path d="M7.5 14.5h9"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">דילוג לתוכן</a>
+
+  <header class="app-bar">
+    <div class="wrap app-bar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name" dir="ltr">PayApprove</span>
+          <span class="brand-tag">אישור חשבוניות במשפחה</span>
+        </span>
+      </div>
+
+      <div class="identity" aria-label="מוצג כעת בתור">
+        <span class="identity-text">
+          <span class="identity-name" id="account-name">אבא</span>
+          <span class="identity-role" id="account-role">מאשר חשבוניות</span>
+        </span>
+        <span class="avatar" id="avatar" data-person="approver" aria-hidden="true">א</span>
+      </div>
+    </div>
+  </header>
+
+  <aside class="demo-ribbon" aria-label="הודעת הדגמה">
+    <div class="wrap">
+      <svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>
+      <p><strong>הדגמה בלבד.</strong> אין התחברות, שמירה בשרת, התראות או תשלום. כל הנתונים מתאפסים ברענון הדף.</p>
+    </div>
+  </aside>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="page-head" aria-labelledby="page-title">
+      <p class="eyebrow" id="eyebrow">
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+        <span id="eyebrow-text">חשבונית אחת ממתינה להחלטה שלך</span>
+      </p>
+      <h1 id="page-title">לאשר את החשבונית של דוידי?</h1>
+      <p class="lead" id="page-description">בדוק את הפרטים ובחר ״מאשר״ או ״לא מאשר״. יש שאלה? כתוב אותה לדוידי באזור השיחה.</p>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <span id="notice-text"></span>
+    </div>
+
+    <div class="layout">
+      <!-- Invoice -->
+      <section class="card invoice" aria-labelledby="invoice-heading">
+        <div class="invoice-top">
+          <div class="invoice-id">
+            <span class="icon-tile blue" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
+            <span class="invoice-id-text">
+              <strong id="invoice-heading">חשבונית מס׳ <bdi>001</bdi></strong>
+              <span>נתוני דוגמה להמחשה</span>
+            </span>
+          </div>
+          <span id="status-badge" class="status" data-status="pending">
+            <svg class="icon" aria-hidden="true"><use id="status-icon" href="#i-clock"/></svg>
+            <span id="status-text">ממתין לאישור</span>
+          </span>
+        </div>
+
+        <div class="invoice-hero">
+          <p class="field-label">ספק</p>
+          <h2 class="supplier" id="supplier-name">ספק לדוגמה</h2>
+
+          <div class="amount-box">
+            <p class="field-label">סכום החשבונית</p>
+            <bdi class="amount" dir="ltr" id="invoice-amount"></bdi>
+            <p class="currency-line">
+              <span class="code-chip" id="currency-code">ILS</span>
+              <span id="currency-name">שקל ישראלי</span>
+            </p>
+          </div>
+        </div>
+
+        <dl class="facts">
+          <div class="fact"><dt><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>תאריך החשבונית</span></dt><dd id="invoice-date"></dd></div>
+          <div class="fact"><dt><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span>הוגש על ידי</span></dt><dd>דוידי</dd></div>
+          <div class="fact"><dt><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span>קטגוריה</span></dt><dd>ציוד למטבח</dd></div>
+          <div class="fact"><dt><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg><span>מטבע</span></dt><dd id="currency-fact"></dd></div>
+        </dl>
+
+        <div class="note">
+          <span class="field-label">הערה מדוידי</span>
+          <p>חשבונית לדוגמה לצורך בדיקת המסך בלבד.</p>
+        </div>
+
+        <details class="edit" id="edit-details" hidden>
+          <summary>
+            <svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>
+            עריכת פרטי החשבונית
+            <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+
+          <form id="edit-form" class="edit-fields" novalidate>
+            <div>
+              <label for="supplier">שם הספק</label>
+              <input id="supplier" required maxlength="120" autocomplete="off">
+            </div>
+            <div>
+              <label for="amount">סכום</label>
+              <input id="amount" type="number" min="0.01" max="100000000" step="0.01"
+                     inputmode="decimal" dir="ltr" required>
+            </div>
+            <div>
+              <label for="currency">מטבע</label>
+              <select id="currency" aria-describedby="currency-help">
+                <option value="ILS">שקל ישראלי (ILS)</option>
+                <option value="USD">דולר אמריקאי (USD)</option>
+                <option value="CHF">פרנק שווייצרי (CHF)</option>
+                <option value="EUR">יורו (EUR)</option>
+              </select>
+              <p class="help" id="currency-help">שינוי המטבע משנה רק את תווית המטבע. אין המרת שערים.</p>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+              עדכון ושליחה מחדש לאבא
+            </button>
+          </form>
+        </details>
+      </section>
+
+      <div class="side">
+        <!-- Decision -->
+        <section class="card card-pad decision" aria-labelledby="decision-title">
+          <h2 class="card-title" id="decision-title">ההחלטה שלך</h2>
+          <p class="card-sub" id="decision-description">בחר אחת משתי האפשרויות. אפשר גם לשאול קודם שאלה.</p>
+
+          <div class="decision-buttons" id="decision-buttons">
+            <button class="btn btn-approve" id="approve" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              מאשר
+            </button>
+            <button class="btn btn-reject" id="reject" type="button"
+                    aria-expanded="false" aria-controls="rejection-form">
+              <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+              לא מאשר
+            </button>
+          </div>
+
+          <form id="rejection-form" class="reject-form" hidden>
+            <label for="rejection-note">סיבה לאי האישור (לא חובה)</label>
+            <textarea id="rejection-note" maxlength="4000"
+                      placeholder="אפשר להסביר לדוידי מדוע החשבונית לא מאושרת…"></textarea>
+            <div class="form-actions">
+              <button class="btn btn-reject" type="submit" style="min-height:48px;font-size:16px">
+                <svg class="icon" aria-hidden="true" style="width:20px;height:20px"><use href="#i-x"/></svg>
+                אישור ההחלטה: לא מאשר
+              </button>
+              <button class="btn btn-ghost" id="cancel-rejection" type="button">ביטול</button>
+            </div>
+          </form>
+
+          <div id="waiting" class="waiting" data-status="pending" hidden>
+            <svg class="icon" aria-hidden="true"><use id="waiting-icon" href="#i-clock"/></svg>
+            <span id="waiting-text">החשבונית אצל אבא וממתינה להחלטה.</span>
+          </div>
+
+          <div id="decision-result" class="result" data-status="approved" hidden>
+            <div class="result-head">
+              <span class="result-icon" aria-hidden="true"><svg class="icon"><use id="result-icon" href="#i-check"/></svg></span>
+              <p class="result-title" id="decision-result-title"></p>
+            </div>
+            <dl class="result-meta">
+              <dt>החליט</dt><dd>אבא</dd>
+              <dt>תאריך</dt><dd id="decision-date"></dd>
+            </dl>
+            <div class="result-note" id="decision-note-wrap" hidden>
+              <span class="field-label">הסיבה שנכתבה</span>
+              <p id="decision-note"></p>
+            </div>
+          </div>
+
+          <p class="fine-print">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+            אישור הוא החלטה בלבד ואינו מבצע תשלום.
+          </p>
+        </section>
+
+        <!-- Conversation -->
+        <section class="card card-pad thread" aria-labelledby="thread-title">
+          <div class="thread-head">
+            <h2 class="card-title" id="thread-title">
+              <span class="icon-tile purple" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+              <span id="thread-title-text">המשך בדיקה ושאלות</span>
+            </h2>
+            <span class="count-chip" id="message-count">אין הודעות</span>
+          </div>
+          <p class="card-sub" id="thread-description">משהו לא ברור? שאל את דוידי. החשבונית תחכה לתשובה שלו.</p>
+
+          <div class="legend" aria-hidden="true">
+            <span><i class="dot approver"></i>אבא</span>
+            <span><i class="dot submitter"></i>דוידי</span>
+          </div>
+
+          <div id="messages" class="messages" role="log" aria-label="שיחה על החשבונית" tabindex="0"></div>
+
+          <form id="message-form">
+            <label for="message-input" id="message-label">השאלה שלך לדוידי</label>
+            <textarea id="message-input" maxlength="4000" placeholder="דוידי, רציתי לשאול לגבי…"></textarea>
+            <div class="form-actions">
+              <button class="btn btn-purple" type="submit" id="send-message" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+                <span id="send-label">שליחת שאלה לדוידי</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <!-- Demo-only controls -->
+    <section class="demo-tools" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <span class="demo-tag"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>הדגמה</span>
+        <h2 id="demo-title">כלי בדיקה</h2>
+      </div>
+      <p>החלפת התפקיד אינה התחברות. היא רק מציגה את אותו מסך מנקודת המבט של אבא או של דוידי.</p>
+
+      <div class="demo-row">
+        <div class="segmented-wrap">
+          <p class="segmented-label" id="role-label">הצגת המסך בתור</p>
+          <div class="segmented" role="group" aria-labelledby="role-label">
+            <button id="approver-view" type="button" aria-pressed="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              אבא · מאשר
+            </button>
+            <button id="submitter-view" type="button" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+              דוידי · מגיש
+            </button>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="reset" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          איפוס הבדיקה
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <span dir="ltr">PayApprove</span>
+      <span>הדגמה בלבד · הפעולות זמניות ומתאפסות ברענון</span>
+    </footer>
+  </main>
+
+  <script>
+    "use strict";
+
+    // Demo only:
+    // All state lives in memory: no database, no localStorage, no server.
+    // Switching roles is a testing control, not authentication.
+    // No emails, push notifications, uploads or payments are sent.
+
+    const $ = id => document.getElementById(id);
+
+    const currencies = {
+      ILS: "שקל ישראלי",
+      USD: "דולר אמריקאי",
+      CHF: "פרנק שווייצרי",
+      EUR: "יורו"
+    };
+
+    const statusInfo = {
+      pending:  { label: "ממתין לאישור", icon: "#i-clock" },
+      question: { label: "שאלה פתוחה",  icon: "#i-help" },
+      approved: { label: "אושר",         icon: "#i-check" },
+      rejected: { label: "לא אושר",      icon: "#i-x" }
+    };
+
+    const people = {
+      approver:  { name: "אבא",   initial: "א", role: "מאשר חשבוניות" },
+      submitter: { name: "דוידי", initial: "ד", role: "מגיש חשבוניות" }
+    };
+
+    function initialState() {
+      return {
+        role: "approver",
+        rejecting: false,
+        messages: [],
+        invoice: {
+          supplier: "ספק לדוגמה",
+          amount: 1250,
+          currency: "ILS",
+          date: "2026-11-14",
+          status: "pending",
+          decidedAt: null,
+          decisionNote: ""
+        }
+      };
+    }
+
+    let state = initialState();
+
+    const isFinal = () => ["approved", "rejected"].includes(state.invoice.status);
+
+    // Strip bidi marks so the amount renders as a clean LTR run inside RTL text.
+    function money(amount) {
+      return new Intl.NumberFormat("he-IL", {
+        style: "currency",
+        currency: state.invoice.currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(amount).replace(/[‎‏؜]/g, "");
+    }
+
+    function dateTime(iso) {
+      return new Intl.DateTimeFormat("he-IL", {
+        day: "numeric", month: "long", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      }).format(new Date(iso));
+    }
+
+    function shortTime(iso) {
+      return new Intl.DateTimeFormat("he-IL", {
+        hour: "2-digit", minute: "2-digit"
+      }).format(new Date(iso));
+    }
+
+    function notify(text) {
+      $("notice-text").textContent = text;
+      $("notice").hidden = !text;
+    }
+
+    function clearDrafts() {
+      $("message-input").value = "";
+      $("rejection-note").value = "";
+      state.rejecting = false;
+    }
+
+    function svgIcon(id) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "icon");
+      svg.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS(ns, "use");
+      use.setAttribute("href", id);
+      svg.append(use);
+      return svg;
+    }
+
+    function renderMessages() {
+      const box = $("messages");
+      box.replaceChildren();
+
+      if (!state.messages.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.append(svgIcon("#i-chat"));
+        const t = document.createElement("p");
+        t.textContent = state.role === "approver"
+          ? "אין עדיין הודעות. אפשר להתחיל בשאלה לדוידי."
+          : "אין עדיין הודעות מאבא.";
+        empty.append(t);
+        box.append(empty);
+        return;
+      }
+
+      for (const m of state.messages) {
+        const person = people[m.role];
+        const item = document.createElement("article");
+        item.className = "msg " + (m.role === state.role ? "mine" : "other");
+        item.dataset.person = m.role;
+
+        const avatar = document.createElement("span");
+        avatar.className = "avatar";
+        avatar.dataset.person = m.role;
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = person.initial;
+
+        const body = document.createElement("div");
+        body.className = "msg-body";
+
+        const meta = document.createElement("div");
+        meta.className = "msg-meta";
+        const who = document.createElement("strong");
+        who.textContent = person.name;
+        const when = document.createElement("time");
+        when.dateTime = m.createdAt;
+        when.textContent = shortTime(m.createdAt);
+        meta.append(who, when);
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.textContent = m.body; // textContent: user input is never parsed as HTML
+
+        body.append(meta, bubble);
+        item.append(avatar, body);
+        box.append(item);
+      }
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function render() {
+      const approver = state.role === "approver";
+      const final = isFinal();
+      const inv = state.invoice;
+      const me = people[state.role];
+
+      // Identity
+      $("avatar").textContent = me.initial;
+      $("avatar").dataset.person = state.role;
+      $("account-name").textContent = me.name;
+      $("account-role").textContent = me.role;
+      $("approver-view").setAttribute("aria-pressed", String(approver));
+      $("submitter-view").setAttribute("aria-pressed", String(!approver));
+
+      // Page heading
+      let eyebrow, title, desc;
+      if (approver) {
+        if (inv.status === "pending") {
+          eyebrow = "חשבונית אחת ממתינה להחלטה שלך";
+          title = "לאשר את החשבונית של דוידי?";
+          desc = "בדוק את הפרטים ובחר ״מאשר״ או ״לא מאשר״. יש שאלה? כתוב אותה לדוידי באזור השיחה.";
+        } else if (inv.status === "question") {
+          eyebrow = "שאלת שאלה";
+          title = "ממתין לתשובה של דוידי";
+          desc = "אפשר להחליט כבר עכשיו, או לחכות לתשובה בשיחה.";
+        } else {
+          eyebrow = "הטיפול הושלם";
+          title = inv.status === "approved" ? "אישרת את החשבונית" : "לא אישרת את החשבונית";
+          desc = "ההחלטה נעולה. אפשר להמשיך לכתוב בשיחה, וזה לא ישנה את ההחלטה.";
+        }
+      } else {
+        if (inv.status === "pending") {
+          eyebrow = "החשבונית שלך";
+          title = "החשבונית אצל אבא";
+          desc = "אבא עוד לא החליט. אם צריך לתקן משהו, אפשר לערוך את פרטי החשבונית.";
+        } else if (inv.status === "question") {
+          eyebrow = "יש שאלה מאבא";
+          title = "אבא שאל שאלה";
+          desc = "קרא את השאלה באזור השיחה וכתוב תשובה. אחרי התשובה החשבונית תחזור לאבא.";
+        } else {
+          eyebrow = "התקבלה החלטה";
+          title = inv.status === "approved" ? "אבא אישר את החשבונית" : "אבא לא אישר את החשבונית";
+          desc = "ההחלטה נעולה. אפשר עדיין לכתוב לאבא בשיחה.";
+        }
+      }
+      $("eyebrow-text").textContent = eyebrow;
+      $("page-title").textContent = title;
+      $("page-description").textContent = desc;
+
+      // Status chip
+      const st = statusInfo[inv.status];
+      $("status-badge").dataset.status = inv.status;
+      $("status-text").textContent = st.label;
+      $("status-icon").setAttribute("href", st.icon);
+
+      // Invoice data
+      $("supplier-name").textContent = inv.supplier;
+      $("invoice-amount").textContent = money(inv.amount);
+      $("currency-code").textContent = inv.currency;
+      $("currency-name").textContent = currencies[inv.currency];
+      $("currency-fact").textContent = currencies[inv.currency] + " (" + inv.currency + ")";
+      $("invoice-date").textContent = new Intl.DateTimeFormat("he-IL", {
+        day: "numeric", month: "long", year: "numeric"
+      }).format(new Date(inv.date + "T12:00:00"));
+
+      // Submitter edit
+      const canEdit = !approver && !final;
+      $("edit-details").hidden = !canEdit;
+      if (!canEdit) $("edit-details").open = false;
+      if (!$("edit-details").open) {
+        $("supplier").value = inv.supplier;
+        $("amount").value = inv.amount;
+        $("currency").value = inv.currency;
+      }
+
+      // Decision card
+      $("decision-title").textContent = final
+        ? "ההחלטה התקבלה"
+        : approver ? "ההחלטה שלך" : "מצב החשבונית";
+
+      $("decision-description").textContent = final
+        ? "ההחלטה נעולה בהדגמה."
+        : approver
+          ? "בחר אחת משתי האפשרויות. אפשר גם לשאול קודם שאלה."
+          : "רק אבא יכול לאשר או לדחות.";
+
+      $("decision-buttons").hidden = !approver || final;
+      $("approve").disabled = state.rejecting;
+      $("reject").setAttribute("aria-expanded", String(state.rejecting));
+      $("rejection-form").hidden = !state.rejecting || !approver || final;
+
+      const showWaiting = !approver && !final;
+      $("waiting").hidden = !showWaiting;
+      if (showWaiting) {
+        $("waiting").dataset.status = inv.status;
+        $("waiting-icon").setAttribute("href", inv.status === "question" ? "#i-help" : "#i-clock");
+        $("waiting-text").textContent = inv.status === "question"
+          ? "אבא מחכה לתשובה שלך בשיחה."
+          : "החשבונית אצל אבא וממתינה להחלטה.";
+      }
+
+      $("decision-result").hidden = !final;
+      if (final) {
+        const ok = inv.status === "approved";
+        $("decision-result").dataset.status = inv.status;
+        $("result-icon").setAttribute("href", ok ? "#i-check" : "#i-x");
+        $("decision-result-title").textContent = ok ? "החשבונית אושרה" : "החשבונית לא אושרה";
+        $("decision-date").textContent = dateTime(inv.decidedAt);
+        $("decision-note").textContent = inv.decisionNote;
+        $("decision-note-wrap").hidden = !inv.decisionNote;
+      }
+
+      // Conversation
+      $("thread-title-text").textContent = approver ? "המשך בדיקה ושאלות" : "שיחה עם אבא";
+      $("thread-description").textContent = final
+        ? "אפשר להוסיף הבהרות. הודעה חדשה לא משנה את ההחלטה."
+        : approver
+          ? "משהו לא ברור? שאל את דוידי. החשבונית תחכה לתשובה שלו."
+          : "תשובה שלך תחזיר את החשבונית לבדיקה אצל אבא.";
+
+      const n = state.messages.length;
+      $("message-count").textContent = n === 0 ? "אין הודעות" : n === 1 ? "הודעה אחת" : n + " הודעות";
+
+      $("message-label").textContent = approver
+        ? (final ? "הודעה לדוידי" : "השאלה שלך לדוידי")
+        : "התשובה שלך לאבא";
+      $("message-input").placeholder = approver
+        ? "דוידי, רציתי לשאול לגבי…"
+        : "כתוב כאן תשובה לאבא…";
+      $("send-label").textContent = approver
+        ? (final ? "שליחת הודעה" : "שליחת שאלה לדוידי")
+        : "שליחת תשובה לאבא";
+      $("send-message").disabled = !$("message-input").value.trim();
+
+      renderMessages();
+    }
+
+    function changeRole(role) {
+      if (state.role === role) return;
+      state.role = role;
+      clearDrafts();
+      notify("");
+      render();
+    }
+
+    function decide(status, note = "") {
+      if (state.role !== "approver" || isFinal()) return;
+      state.invoice.status = status;
+      state.invoice.decisionNote = note;
+      state.invoice.decidedAt = new Date().toISOString();
+      state.rejecting = false;
+      $("rejection-note").value = "";
+      notify(status === "approved"
+        ? "ההחלטה נרשמה בהדגמה: החשבונית אושרה."
+        : "ההחלטה נרשמה בהדגמה: החשבונית לא אושרה.");
+      render();
+      $("decision-title").setAttribute("tabindex", "-1");
+      $("decision-title").focus();
+    }
+
+    $("approver-view").addEventListener("click", () => changeRole("approver"));
+    $("submitter-view").addEventListener("click", () => changeRole("submitter"));
+
+    $("reset").addEventListener("click", () => {
+      state = initialState();
+      clearDrafts();
+      $("edit-details").open = false;
+      notify("הבדיקה אופסה. אפשר להתחיל מחדש.");
+      render();
+    });
+
+    $("approve").addEventListener("click", () => {
+      if (!state.rejecting) decide("approved");
+    });
+
+    $("reject").addEventListener("click", () => {
+      if (state.role !== "approver" || isFinal()) return;
+      state.rejecting = true;
+      render();
+      $("rejection-note").focus();
+    });
+
+    $("cancel-rejection").addEventListener("click", () => {
+      state.rejecting = false;
+      $("rejection-note").value = "";
+      render();
+      $("reject").focus();
+    });
+
+    $("rejection-form").addEventListener("submit", e => {
+      e.preventDefault();
+      decide("rejected", $("rejection-note").value.trim());
+    });
+
+    $("message-input").addEventListener("input", () => {
+      $("send-message").disabled = !$("message-input").value.trim();
+    });
+
+    $("message-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const body = $("message-input").value.trim();
+      if (!body || body.length > 4000) return;
+
+      state.messages.push({ body, role: state.role, createdAt: new Date().toISOString() });
+
+      if (!isFinal()) {
+        state.invoice.status = state.role === "approver" ? "question" : "pending";
+      }
+
+      $("message-input").value = "";
+      notify(isFinal()
+        ? "ההודעה נוספה לשיחה. ההחלטה לא השתנתה."
+        : state.role === "approver"
+          ? "השאלה נוספה. כדי לענות בשם דוידי, עבור ל״דוידי · מגיש״ בכלי הבדיקה למטה."
+          : "התשובה נוספה. החשבונית חזרה לבדיקה אצל אבא.");
+      render();
+    });
+
+    $("edit-form").addEventListener("submit", e => {
+      e.preventDefault();
+      if (state.role !== "submitter" || isFinal()) return;
+
+      const supplier = $("supplier").value.trim();
+      const amount = Number($("amount").value);
+      const currency = $("currency").value;
+
+      if (!supplier || !Number.isFinite(amount) || amount <= 0 || amount > 100000000 ||
+          !Object.prototype.hasOwnProperty.call(currencies, currency)) {
+        notify("יש לבדוק את שם הספק ואת הסכום. הסכום חייב להיות גדול מאפס.");
+        return;
+      }
+
+      state.invoice.supplier = supplier;
+      state.invoice.amount = Math.round(amount * 100) / 100;
+      state.invoice.currency = currency;
+      state.invoice.status = "pending";
+
+      $("edit-details").open = false;
+      notify("הפרטים עודכנו והחשבונית חזרה לאבא.");
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
